@@ -378,7 +378,8 @@ $('#list').addEventListener('keydown', (e) => {
   try {
     const res = await fetch(CONFIG.dataUrl, { cache: 'no-cache' });
     if (!res.ok) throw new Error(res.status);
-    state.people = await res.json();
+    // Entries with "listed": false only carry dates for the Wish your Friend page.
+    state.people = (await res.json()).filter(p => p.listed !== false);
   } catch (err) {
     $('#list').innerHTML = `<li class="text-sm text-red-600 p-4">Could not load the friends list. Please refresh the page.</li>`;
     console.error(err);

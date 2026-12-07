@@ -25,3 +25,6 @@ Copy an entry in `classmates.json`:
 
 ## Publishing changes
 `index.html` loads `styles.css?v=…` and `app.js?v=…`. After changing either file, bump the `v=` number (e.g. to the current date-time) so phones fetch the new copy instead of a cached one. `classmates.json` and `meet.json` are always fetched fresh, so friend and banner updates appear immediately.
+
+## Birthdays & anniversaries
+Optional `"birthday"` and `"anniversary"` as `"MM-DD"` (no year) feed the Wish your Friend page (`/wishes`). An entry with `"listed": false` carries only a name and dates: it appears on the Wish page but not in the directory or on the map.

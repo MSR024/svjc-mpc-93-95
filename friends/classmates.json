@@ -9,7 +9,9 @@
   "area": "Hanamkonda",
   "lat": 18.0072,
   "lng": 79.5583,
-  "location": "city"
+  "location": "city",
+  "birthday": "11-08",
+  "anniversary": "05-20"
  },
  {
   "no": 2,
@@ -21,7 +23,9 @@
   "area": "Hanamkonda",
   "lat": 18.0072,
   "lng": 79.5583,
-  "location": "city"
+  "location": "city",
+  "birthday": "11-09",
+  "anniversary": "06-15"
  },
  {
   "no": 3,
@@ -33,7 +37,8 @@
   "area": "Huzurabad",
   "lat": 18.2008,
   "lng": 79.418,
-  "location": "city"
+  "location": "city",
+  "birthday": "11-12"
  },
  {
   "no": 4,
@@ -93,7 +98,9 @@
   "area": "Hanamkonda",
   "lat": 18.0072,
   "lng": 79.5583,
-  "location": "city"
+  "location": "city",
+  "birthday": "12-25",
+  "anniversary": "05-31"
  },
  {
   "no": 9,
@@ -153,7 +160,9 @@
   "area": "Hyderabad",
   "lat": 17.308,
   "lng": 78.496,
-  "location": "city"
+  "location": "city",
+  "birthday": "08-22",
+  "anniversary": "11-19"
  },
  {
   "no": 14,
@@ -165,7 +174,8 @@
   "area": "Hyderabad",
   "lat": 17.4401,
   "lng": 78.3489,
-  "location": "city"
+  "location": "city",
+  "birthday": "12-20"
  },
  {
   "no": 15,
@@ -177,7 +187,9 @@
   "area": "Huzurabad",
   "lat": 18.2008,
   "lng": 79.418,
-  "location": "city"
+  "location": "city",
+  "birthday": "03-30",
+  "anniversary": "12-02"
  },
  {
   "no": 16,
@@ -202,5 +214,47 @@
   "lat": 17.502,
   "lng": 78.51,
   "location": "city"
+ },
+ {
+  "id": "w18",
+  "name": "Vijay Bhaskar Reddy",
+  "birthday": "06-04",
+  "anniversary": "05-28",
+  "listed": false
+ },
+ {
+  "id": "w19",
+  "name": "Pachika Kavitha",
+  "birthday": "03-06",
+  "anniversary": "02-19",
+  "listed": false
+ },
+ {
+  "id": "w20",
+  "name": "Sheshulatha Chitta",
+  "birthday": "09-16",
+  "anniversary": "03-11",
+  "listed": false
+ },
+ {
+  "id": "w21",
+  "name": "Srilatha Thatipelly",
+  "birthday": "02-05",
+  "anniversary": "12-07",
+  "listed": false
+ },
+ {
+  "id": "w22",
+  "name": "Aitha Padma",
+  "birthday": "08-02",
+  "anniversary": "02-24",
+  "listed": false
+ },
+ {
+  "id": "w23",
+  "name": "Guduri Padmaja",
+  "birthday": "12-26",
+  "anniversary": "11-17",
+  "listed": false
  }
 ]
