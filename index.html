@@ -224,6 +224,19 @@
     .meet-cta:hover, .meet-cta:focus-visible { background: #6e1424; }
     .meet-actions { display: flex; gap: 8px; flex-shrink: 0; }
     .meet-cta .sm { display: none; }
+    /* "Wish your Friend": festive colours and a gentle wave to catch the eye. */
+    .meet-cta.wave { position: relative; background: linear-gradient(135deg, #f4b400, #e8871e); color: #5a1220;
+      box-shadow: 0 6px 14px -8px rgba(232,135,30,.9); transform-origin: 50% 100%;
+      animation: wish-wiggle 1.1s ease-in-out .6s 2, wish-glow 3.2s ease-in-out 2.8s infinite; }
+    .meet-cta.wave:hover, .meet-cta.wave:focus-visible { background: linear-gradient(135deg, #ffc61a, #f0912a); }
+    .meet-cta.wave .cake { display: inline-block; margin-right: 4px; transform-origin: 50% 90%; animation: cake-wave 3.2s ease-in-out 1s infinite; }
+    @keyframes wish-wiggle { 0%,100% { transform: rotate(0) scale(1); } 15% { transform: rotate(-4deg) scale(1.05); } 30% { transform: rotate(3.5deg) scale(1.05); }
+      45% { transform: rotate(-2.5deg) scale(1.03); } 60% { transform: rotate(1.5deg); } 75% { transform: rotate(-.5deg); } }
+    @keyframes wish-glow { 0%,60%,100% { box-shadow: 0 6px 14px -8px rgba(232,135,30,.9), 0 0 0 0 rgba(244,180,0,0); }
+      30% { box-shadow: 0 6px 14px -8px rgba(232,135,30,.9), 0 0 0 7px rgba(244,180,0,.28); } }
+    @keyframes cake-wave { 0%,55%,100% { transform: rotate(0); } 62% { transform: rotate(-16deg); } 70% { transform: rotate(14deg); }
+      78% { transform: rotate(-10deg); } 86% { transform: rotate(6deg); } }
+    @media (prefers-reduced-motion: reduce) { .meet-cta.wave, .meet-cta.wave .cake { animation: none; } }
     .meet-cta.alt { background: #fff; color: var(--maroon); border: 1.5px solid var(--maroon); box-shadow: none; padding: 6.5px 12.5px; }
     .meet-cta.alt:hover, .meet-cta.alt:focus-visible { background: #fbedef; }
     /* Narrow screens and sideways phones: button on its own row under the text. */
@@ -231,11 +244,13 @@
       .meet { flex-wrap: wrap; row-gap: 8px; }
       .meet-actions { width: 100%; gap: 6px; }
       .meet-cta .lg { display: none; } .meet-cta .sm { display: inline; }
+      .meet-cta.wave { flex-grow: 1.3; } .meet-cta.alt { flex-grow: .8; } .meet-cta.wave .cake { margin-right: 2px; }
       .meet-cta { flex: 1 1 0; min-width: 0; text-align: center; padding: 8px 6px; font-size: min(3.3vw, 0.86rem); overflow: hidden; text-overflow: ellipsis; }
       .meet-cta.alt { padding: 6.5px 4.5px; }
     }
+    @media (max-width: 340px) { .meet-cta { padding-left: 2px !important; padding-right: 2px !important; font-size: 3.15vw; } .meet-actions { gap: 4px; } }
     @media (orientation: landscape) and (max-height: 500px) {
-      .meet-cta { font-size: min(1.4vw, 0.74rem); padding: 7px 3px; }
+      .meet-cta { font-size: min(1.3vw, 0.7rem); padding: 7px 2px; }
       .meet-cta.alt { padding: 5.5px 2.5px; }
     }
 
@@ -336,7 +351,7 @@
     <div class="meet-actions">
       <a class="meet-cta" href="/upload/"><span class="lg">Share your photos →</span><span class="sm">Share photos</span></a>
       <a class="meet-cta alt" href="/friends/"><span class="lg">Friends Directory →</span><span class="sm">Directory</span></a>
-      <a class="meet-cta alt" href="/wishes/"><span class="lg">Wish your Friend →</span><span class="sm">Wish friends</span></a>
+      <a class="meet-cta wave" href="/wishes/"><span class="cake" aria-hidden="true">🎂</span><span class="lg">Wish your Friend →</span><span class="sm">Wish friends</span></a>
     </div>
   </section>
 

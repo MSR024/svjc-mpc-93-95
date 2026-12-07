@@ -54,10 +54,12 @@
     .chip { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 6px 14px; font-size: .85rem; font-weight: 600; }
     .chip[aria-pressed="true"] { background: var(--maroon); color: #fff; border-color: var(--maroon); }
 
-    /* Two columns on wide screens: week list + month calendar */
-    .grid { display: grid; gap: 14px; }
-    @media (min-width: 720px) { .grid { grid-template-columns: 1fr 1.05fr; align-items: start; } }
-    .panel { padding: 14px 14px 10px; }
+    .panel { padding: 14px 14px 12px; }
+    /* One month card: calendar on top (kept compact on wide screens), the month's celebrations below with room to breathe. */
+    .month .cal-head, .month .cal, .month .legend { max-width: 520px; margin-left: auto; margin-right: auto; }
+    .month .cal-head { margin-top: 2px; }
+    #dayList { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 2px; }
+    @media (min-width: 720px) { #dayList .list { grid-template-columns: 1fr 1fr; gap: 10px; } }
 
     /* Entries */
     .list { list-style: none; display: grid; gap: 8px; margin-top: 10px; }
@@ -95,7 +97,8 @@
     .legend { display: flex; gap: 14px; justify-content: center; font-size: .76rem; color: var(--muted); margin: 10px 0 2px; }
     .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: 1px; }
     #dayList .list { margin-top: 8px; }
-    .daytitle { margin-top: 12px; font-size: .82rem; font-weight: 700; color: var(--maroon); }
+    .daytitle { margin-top: 12px; font-size: .9rem; font-weight: 700; color: var(--maroon); }
+    #dayList .empty { grid-column: 1 / -1; }
 
     .add { margin-top: 16px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .add p { font-size: .88rem; color: var(--muted); flex: 1 1 220px; }
@@ -139,13 +142,7 @@
       <button type="button" class="chip" data-f="anniv" aria-pressed="false">💍 Anniversaries</button>
     </div>
 
-    <div class="grid">
-      <section class="card panel" aria-labelledby="weekTitle">
-        <h2 id="weekTitle">This week <span class="count" id="weekCount"></span></h2>
-        <ul class="list" id="weekList"></ul>
-      </section>
-
-      <section class="card panel" aria-labelledby="calTitle">
+    <section class="card panel month" aria-labelledby="calTitle">
         <div class="cal-head">
           <button type="button" class="nav" id="prev" aria-label="Previous month">‹</button>
           <span class="title" id="calTitle" aria-live="polite"></span>
@@ -154,8 +151,7 @@
         <div class="cal" id="cal" role="grid"></div>
         <div class="legend"><span><i style="background:var(--bday)"></i>Birthday</span><span><i style="background:var(--anniv)"></i>Anniversary</span></div>
         <div id="dayList"></div>
-      </section>
-    </div>
+    </section>
 
     <section class="card add">
       <p><strong>Your date missing?</strong> Add your birthday or wedding anniversary (day and month only) so friends can wish you.</p>
@@ -165,6 +161,6 @@
     <footer>Dates show day and month only. · <a href="/">Home</a> · <a href="/friends/">Friends Directory</a></footer>
   </main>
   <div class="toast" id="toast" role="status"></div>
-  <script src="app.js?v=1"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

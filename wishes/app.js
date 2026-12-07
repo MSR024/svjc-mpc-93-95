@@ -62,18 +62,6 @@
     $('#todayList').innerHTML = list.map(e => itemHtml(e, t.y, '')).join('');
   }
 
-  function renderWeek() {
-    const t = state.today, rows = [];
-    for (let i = 0; i < 7; i++) {
-      const day = addDays(t, i);
-      const label = i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : DOW[dowMon0(day.y, day.m, day.d)] + ' ' + day.d + ' ' + MONTHS[day.m - 1].slice(0, 3);
-      on(day.y, day.m, day.d).forEach(e => rows.push(itemHtml(e, day.y, label)));
-    }
-    $('#weekCount').textContent = rows.length ? rows.length : '';
-    $('#weekList').innerHTML = rows.length ? rows.join('') :
-      emptyHtml(state.events.length ? 'No birthdays or anniversaries in the next 7 days.' : 'No dates added yet. Be the first to add yours below!');
-  }
-
   function renderCalendar() {
     const { year: y, month: m, today: t } = state;
     $('#calTitle').textContent = MONTHS[m - 1] + ' ' + y;
@@ -105,10 +93,10 @@
       for (let d = 1; d <= daysIn(y, m); d++) on(y, m, d).forEach(e => rows.push(itemHtml(e, y, '')));
     }
     $('#dayList').innerHTML = `<p class="daytitle">${esc(title)}${rows.length ? ` · ${rows.length}` : ''}</p>` +
-      `<ul class="list">${rows.length ? rows.join('') : emptyHtml('Nothing this ' + (state.selDay ? 'day' : 'month') + ' yet.')}</ul>`;
+      `<ul class="list">${rows.length ? rows.join('') : emptyHtml(state.loadError ? 'Could not load the list. Please refresh the page.' : !state.events.length ? 'No dates added yet. Be the first to add yours below!' : 'No birthdays or anniversaries this ' + (state.selDay ? 'day' : 'month') + '.')}</ul>`;
   }
 
-  function renderAll() { renderToday(); renderWeek(); renderCalendar(); }
+  function renderAll() { renderToday(); renderCalendar(); }
 
   /* ---------- wishing ---------- */
   function message(e) {
@@ -155,7 +143,7 @@
       });
     } catch (err) {
       console.error(err);
-      $('#weekList').innerHTML = emptyHtml('Could not load the list. Please refresh the page.');
+      state.loadError = true;
     }
     renderAll();
   })();
