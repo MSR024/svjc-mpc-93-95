@@ -50,7 +50,7 @@
     return `<li class="item ${e.type}">
       <div class="dbox"><div class="m">${MONTHS[e.m - 1].slice(0, 3)}</div><div class="d">${d}</div></div>
       <div class="who"><p class="n">${esc(e.name)}</p><p class="t">${what}${label ? ' · ' + esc(label) : ''}</p></div>
-      <button type="button" class="wish" data-id="${esc(e.id)}" data-type="${e.type}" aria-label="Send wishes to ${esc(e.name)} on WhatsApp">${waIcon}<span class="lbl">Wish</span></button>
+      <button type="button" class="wish" data-id="${esc(e.id)}" data-type="${e.type}" data-date="${y}-${e.m}-${d}" aria-label="Send wishes to ${esc(e.name)} on WhatsApp">${waIcon}<span class="lbl">Wish</span></button>
     </li>`;
   }
 
@@ -99,9 +99,21 @@
   function renderAll() { renderToday(); renderCalendar(); }
 
   /* ---------- wishing ---------- */
-  function message(e) {
-    return e.type === 'bday'
-      ? `Happy Birthday, ${e.name}! 🎂🎉\nWishing you good health, happiness and a wonderful year ahead.\n— ${SIGN}`
+  // The date the button belongs to (the year shown in the calendar) is compared with today in India:
+  // a date that has passed gets a "Belated" greeting.
+  function isPast(dateStr) {
+    const [y, m, d] = String(dateStr || '').split('-').map(Number), t = state.today;
+    if (!y) return false;
+    return y < t.y || (y === t.y && (m < t.m || (m === t.m && d < t.d)));
+  }
+  function message(e, belated) {
+    if (e.type === 'bday') {
+      return belated
+        ? `Belated Happy Birthday, ${e.name}! 🎂🎉\nSorry I'm late — wishing you good health, happiness and a wonderful year ahead.\n— ${SIGN}`
+        : `Happy Birthday, ${e.name}! 🎂🎉\nWishing you good health, happiness and a wonderful year ahead.\n— ${SIGN}`;
+    }
+    return belated
+      ? `Belated Happy Wedding Anniversary, ${e.name}! 💍🎉\nSorry I'm late — wishing you both many more years of love and togetherness.\n— ${SIGN}`
       : `Happy Wedding Anniversary, ${e.name}! 💍🎉\nWishing you both many more years of love and togetherness.\n— ${SIGN}`;
   }
   function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2600); }
@@ -112,7 +124,7 @@
       const e = state.events.find(x => x.id === btn.dataset.id && x.type === btn.dataset.type);
       if (!e) return;
       const num = /^\d{10,15}$/.test(e.whatsapp || '') ? e.whatsapp : '';
-      window.open(`https://wa.me/${num}?text=${encodeURIComponent(message(e))}`, '_blank', 'noopener');
+      window.open(`https://wa.me/${num}?text=${encodeURIComponent(message(e, isPast(btn.dataset.date)))}`, '_blank', 'noopener');
       toast(num ? 'Opening WhatsApp…' : 'Pick the friend or the batch group in WhatsApp');
       return;
     }
